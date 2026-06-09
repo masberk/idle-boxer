@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idle Boxer - Indie By Zach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Press Start 2P', cursive;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: none;
+      font-smooth: never;
+      padding: 20px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 4px double #1f6feb;
+      padding-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #e3b341;
+    }
+
+    #game-container {
+      display: flex;
+      flex: 1;
+      gap: 20px;
+      height: calc(100vh - 100px);
+    }
+
+    .panel {
+      background: #161b22;
+      border: 4px solid #30363d;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .left-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      border-color: #1f6feb;
+    }
+
+    .right-panel {
+      flex: 1.5;
+      border-color: #e3b341;
+    }
+
+    .stats-container {
+      width: 100%;
+      background: #0d1117;
+      border: 2px solid #1f6feb;
+      padding: 15px;
+      margin-bottom: 10px;
+      line-height: 1.8;
+      font-size: 10px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      color: #fff;
+    }
+
+    .bag-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 15px;
+    }
+
+    .tab-btn {
+      background: #21262d;
+      border: 2px solid #30363d;
+      color: #8b949e;
+      font-family: inherit;
+      font-size: 8px;
+      padding: 10px 2px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: #1f6feb;
+      color: #fff;
+      border-color: #fff;
+      box-shadow: 0 0 10px rgba(31, 111, 235, 0.5);
+    }
+
+    .tab-content {
+      flex: 1;
+      overflow-y: auto;
+      background: #161b22;
+      border: 2px solid #e3b341;
+      padding: 15px;
+      padding-bottom: 120px;
+      font-size: 10px;
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 2px solid #30363d;
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+    }
+
+    .btn-buy {
+      background: #e3b341;
+      color: #0d1117;
+      border: 2px solid #e3b341;
+      font-family: inherit;
+      font-size: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .btn-buy:disabled {
+      background: #21262d;
+      border-color: #30363d;
+      color: #8b949e;
+      cursor: not-allowed;
+    }
+
+    .btn-buy:not(:disabled):hover {
+      background: #fff;
+      color: #e3b341;
+      border-color: #fff;
+      box-shadow: 0 0 8px #e3b341;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1f6feb;
+      border: 2px solid #0d1117;
+    }
+
+    .btn-reset {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      background: #ff0055;
+      color: #fff;
+      border: 2px solid #ff0055;
+      font-family: inherit;
+      font-size: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    .btn-reset:hover {
+      background: #fff;
+      color: #ff0055;
+      border-color: #fff;
+      box-shadow: 0 0 8px #ff0055;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        height: auto;
+        overflow-y: auto;
+        padding-bottom: 40px;
+      }
+      #game-container {
+        flex-direction: column;
+        height: auto;
+      }
+      .left-panel, .right-panel {
+        flex: none;
+        width: 100%;
+        height: auto;
+      }
+      .bag-area {
+        height: 300px;
+        margin-top: 15px;
+      }
+      .tab-content {
+        max-height: 400px;
+        overflow-y: auto;
+        padding-bottom: 120px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button class="btn-reset" id="btn-hard-reset">Reset Data</button>
+  <header>
+    <h1>IDLE BOXER</h1>
+  </header>
+  <div id="game-container">
+    <!-- LEFT PANEL: Stats & Action -->
+    <div class="panel left-panel">
+      <div class="stats-container">
+        <div class="stat-row">
+          <span>POWER:</span>
+          <span id="stat-power" class="stat-val">0</span>
+        </div>
+        <div class="stat-row">
+          <span>CASH:</span>
+          <span id="stat-cash" class="stat-val">$0</span>
+        </div>
+        <div class="stat-row">
+          <span>PPC:</span>
+          <span id="stat-ppc" class="stat-val">1</span>
+        </div>
+        <div class="stat-row">
+          <span>PPS:</span>
+          <span id="stat-pps" class="stat-val">0</span>
+        </div>
+        <div class="stat-row">
+          <span>REBIRTHS:</span>
+          <span id="stat-rebirths" class="stat-val">0</span>
+        </div>
+      </div>
+      <div class="bag-area" id="punching-bag-trigger">
+        <canvas id="game-canvas" width="280" height="280"></canvas>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: Upgrades, Store, Battles -->
+    <div class="panel right-panel">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="opponents">OPPONENTS</button>
+        <button class="tab-btn" data-tab="equipment">EQUIPMENT</button>
+        <button class="tab-btn" data-tab="upgrades">UPGRADES</button>
+        <button class="tab-btn" data-tab="rebirth">REBIRTH</button>
+      </div>
+      <div class="tab-content" id="tab-content">
+        <!-- Rendered list items here -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
